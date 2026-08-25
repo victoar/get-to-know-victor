@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "title": "ViCarGo",
+      "subtitle": "Peer-To-Peer Car Sharing Concept, implemented in a Mobile Application using Ionic",
+      "description": [
+        "The mobile application leverages modern technologies and user-friendly interfaces to foster a seamless interaction within the sharing community. By harnessing the power of smartphones' connectivity and location services, users can effortlessly identify the most suitable car that aligns with their preferences.",
+        "If you would like to know more about my Bachelor Thesis, I invite you to open the link below or feel free to contact me on LinkedIn."
+      ],
+      "url": "https://github.com/victoar/ViCarGo"
+    },
+    {
+      "title": "VIC - Virtual Information for Cinemas",
+      "subtitle": "Backend: Python / Frontend: Angular",
+      "description": [
+        "It is an app designed for cinemas around the city which gather all the movies in one place.",
+        "Still a prototype, but it has some nice designed built in with the help of Angular attributes and scss.",
+        "Users can reserve their seat by inputting name, phone number and email address.",
+        "Movies can be filtered by cinemas or by genre."
+      ],
+      "url": "https://github.com/victoar/Master/tree/main/Computational%20thinking/Project/cinema-front-end"
+    }
+  ]
+}

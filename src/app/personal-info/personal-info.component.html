@@ -4,53 +4,53 @@
   </div>
 
   <div class="window-content">
-    <div class="tab-info" (click)="toggleDescriptionForEducation()">
+    <div class="tab-info" (mousedown)="toggleDescriptionForEducation()">
       <img src="assets/images/folder.png" alt="folder-icon" />
       <p>Education</p>
     </div>
 
     <div class="tab-description" [@collapse]="!showDescriptionForEducation">
-      <app-timeline
-        *ngFor="let educationObject of educationData"
-        [title]="educationObject.title"
-        [subTitle]="educationObject.subtitle"
-        [description]="generateListHTML(educationObject.description)"
-      >
-      </app-timeline>
+      @for (educationObject of educationData(); track $index) {
+        <app-timeline
+          [title]="educationObject.title"
+          [subTitle]="educationObject.subtitle"
+          [description]="generateListHTML(educationObject.description)"
+        />
+      }
     </div>
 
-    <div class="tab-info" (click)="toggleDescriptionForWorkExperience()">
+    <div class="tab-info" (mousedown)="toggleDescriptionForWorkExperience()">
       <img src="assets/images/folder.png" alt="folder-icon" />
       <p>Work Experience</p>
     </div>
 
     <div class="tab-description" [@collapse]="!showDescriptionForWorkExperience">
-      <app-timeline
-        *ngFor="let workExperienceObject of workExperienceData"
-        [title]="workExperienceObject.title"
-        [subTitle]="workExperienceObject.subtitle"
-        [description]="generateListHTML(workExperienceObject.description)"
-      >
-      </app-timeline>
+      @for (workExperienceObject of workExperienceData(); track $index) {
+        <app-timeline
+          [title]="workExperienceObject.title"
+          [subTitle]="workExperienceObject.subtitle"
+          [description]="generateListHTML(workExperienceObject.description)"
+        />
+      }
     </div>
 
-    <div class="tab-info" (click)="toggleDescriptionForProjects()">
+    <div class="tab-info" (mousedown)="toggleDescriptionForProjects()">
       <img src="assets/images/folder.png" alt="folder-icon" />
       <p>Projects</p>
     </div>
 
     <div class="tab-description" [@collapse]="!showDescriptionForProjects">
-      <app-timeline
-        *ngFor="let projectObject of projectsData"
-        [title]="projectObject.title"
-        [subTitle]="projectObject.subtitle"
-        [description]="generateListHTML(projectObject.description)"
-        [url]="projectObject.url"
-      >
-      </app-timeline>
+      @for (projectObject of projectsData(); track $index) {
+        <app-timeline
+          [title]="projectObject.title"
+          [subTitle]="projectObject.subtitle"
+          [description]="generateListHTML(projectObject.description)"
+          [url]="projectObject.url"
+        />
+      }
     </div>
 
-    <div class="tab-info" (click)="downloadCV()">
+    <div class="tab-info" (mousedown)="downloadCV()">
       <img src="assets/images/resume-folder.png" alt="folder-icon" />
       <p>Resume</p>
     </div>

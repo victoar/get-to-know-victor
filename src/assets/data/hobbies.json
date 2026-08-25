@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "title": "Music",
+      "description": "As a music enthusiast, I like to go to big concerts and listen to my favorite artists live. From repeating lyrics in the shower, I had never thought that I was going to listen to The Weeknd live, but I had the opportunity to see him last year and it was amazing.",
+      "imgList": ["music-1.jpg", "music-2.jpg", "music-3.jpg", "music-4.jpg"]
+    },
+    {
+      "title": "Swimming",
+      "description": "Swimming is a passion of mine since I was a little kid. Until 2018, I used to go to the biggest swimming competitions in Romania and collected over 170 medals in total. In 2017, I had the opportunity to represent Romania at European Youth Olympic Festival.",
+      "imgList": ["swimming-1.jpg", "swimming-2.jpg", "swimming-3.jpg", "swimming-4.jpg"]
+    },
+    {
+      "title": "Skiing",
+      "description": "It's strange because at first, skiing was so scary and I didn't like it at all. But, with the help of my friends I managed to get to the bottom of the slope and I have never missed my yearly ski vacation since.",
+      "imgList": ["skiing-1.jpg", "skiing-2.jpg", "skiing-3.jpg", "skiing-4.JPG"]
+    },
+    {
+      "title": "Travelling",
+      "description": "There is not much to talk about in here. Get the salary -> Plan the next trip -> Enjoy it -> Repeat :)",
+      "imgList": ["travel-1.JPG", "travel-2.jpg", "travel-3.jpg", "travel-4.jpg"]
+    }
+  ]
+}
