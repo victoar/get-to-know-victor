@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "title": "Full-Stack Developer (Feb 2022 - present)",
+      "subtitle": "ZYNK Software, Cluj-Napoca",
+      "description": [
+        "Developing solutions for both back-end and front-end",
+        "Specializing in Java Spring Boot and Angular TypeScript, providing seamless communication between both ends using RESTful APIs",
+        "Ensuring UI experience is user-friendly by implementing responsive web designs using CSS/SCSS",
+        "Experience in SQL with PostgreSQL",
+        "Experience in NoSQL with Cassandra",
+        "Gaining experience in debugging and fixing bugs",
+        "Organising tasks in Jira",
+        "Code uploaded and reviewed using Gitlab"
+      ]
+    }
+  ]
+}

@@ -1,14 +1,7 @@
-<!--<h1 mat-dialog-title>Info</h1>-->
-<!--<div mat-dialog-content>-->
-<!--  <p>{{ data.message }}</p>-->
-<!--</div>-->
-<!--<div mat-dialog-actions>-->
-<!--  <button mat-button [mat-dialog-close]="'close'">Close</button>-->
-<!--</div>-->
 <div class="custom-windows-info-popup">
   <div class="popup-toolbar">
     <div class="window-close">
-      <img (click)="closeDialog()" src="assets/images/close-window-icon.png" alt="close-icon" />
+      <img (mousedown)="closeDialog()" src="assets/images/close-window-icon.png" alt="close-icon" />
     </div>
   </div>
 
@@ -18,6 +11,6 @@
   </div>
 
   <div class="popup-button">
-    <button (click)="closeDialog()">{{ data.button }}</button>
+    <button (click)="closeDialog()">{{ data.buttonText }}</button>
   </div>
 </div>

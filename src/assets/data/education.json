@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "title": "Master's Degree in Data Science (2023 - 2025)",
+      "subtitle": "Babes-Bolyai University, Cluj-Napoca",
+      "description": [
+        "Ability to provide adequate data analysis for decision-making problems",
+        "Programming skills necessary to extract data from various sources of information",
+        "Ability to approach problems from different angles and to be aware of complementarities in knowledge on interdisciplinary teams",
+        "Acquire skills needed to transform large amounts of information into complex projects, by using a wide range of quantitative and qualitative methods"
+      ]
+    },
+    {
+      "title": "Bachelor's Degree in Computer Science (2020 - 2023)",
+      "subtitle": "Babes-Bolyai University, Cluj-Napoca",
+      "description": [
+        "Good programming skills in high-level languages",
+        "Abilities to develop and maintain software systems",
+        "Abilities to design and manage database systems",
+        "Abilities to design and administer computer networks",
+        "Ability to analyze, synthesize and model phenomena and processes from various fields (economy, science, research, education) using adequate mathematical, statistical, computational and computer science methods",
+        "Ability to use and maintain educational software for primary education and gymnasium"
+      ]
+    },
+    {
+      "title": "High-school Diploma (2016 - 2020)",
+      "subtitle": "Traian Lalescu National College, Hunedoara",
+      "description": [
+        "Strong understanding of fundamental mathematical concepts, including algebra, geometry, trigonometry, and calculus",
+        "Proficiency in problem-solving techniques, logical reasoning, and critical thinking skills",
+        "Ability to apply mathematical concepts to real-world scenarios and analyze mathematical models",
+        "Familiarity with computer programming language (C++)",
+        "Ability to build efficient algorithms in order solve different problems",
+        "Proficiency in using productivity software such as Microsoft Office",
+        "Skills in information retrieval and research using digital resources",
+        "Adaptability and willingness to learn new technologies and methodologies"
+      ]
+    }
+  ]
+}

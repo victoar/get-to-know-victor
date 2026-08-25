@@ -1,10 +1,12 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, computed, effect, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {state, style, trigger, transition, animate, AUTO_STYLE} from '@angular/animations';
 import {InfoPopupComponent} from '../sub-components/info-popup/info-popup.component';
 import {DataControllerService} from '../services/data-controller.service';
 import {MatDialog} from '@angular/material/dialog';
 import {WindowToolbarComponent} from '../sub-components/window-toolbar/window-toolbar.component';
 import {TimelineComponent} from '../sub-components/timeline/timeline.component';
+import {combineLatest} from 'rxjs';
 
 const DEFAULT_DURATION = 500;
 
@@ -23,38 +25,43 @@ const DEFAULT_DURATION = 500;
   standalone: true,
   imports: [WindowToolbarComponent, TimelineComponent],
 })
-export class PersonalInfoComponent implements OnInit {
-  educationData: any;
-  workExperienceData: any;
-  projectsData: any;
+export class PersonalInfoComponent {
+  readonly #dataController = inject(DataControllerService);
+  readonly #dialog = inject(MatDialog);
+
+  personalInfoData = toSignal(
+    combineLatest({
+      education: this.#dataController.getEducationData(),
+      experience: this.#dataController.getExperienceData(),
+      projects: this.#dataController.getProjectsData()
+    })
+  );
+
+  educationData = computed(() => this.personalInfoData()?.education);
+  workExperienceData = computed(() => this.personalInfoData()?.experience);
+  projectsData = computed(() => this.personalInfoData()?.projects);
+  
   showDescriptionForEducation: boolean = false;
   showDescriptionForWorkExperience: boolean = false;
   showDescriptionForProjects: boolean = false;
 
-  constructor(
-    private dialog: MatDialog,
-    private dataController: DataControllerService
-  ) {}
-
-  ngOnInit() {
-    this.fetchData();
-  }
-
-  fetchData() {
-    this.dataController.getPersonalInfoData().subscribe((res) => {
-      this.educationData = res.education;
-      this.workExperienceData = res.work_experience;
-      this.projectsData = res.projects;
+  constructor() {
+    effect(() => {
+      console.log(this.educationData());
+      console.log(this.workExperienceData());
     });
   }
 
   generateListHTML(items: string[]): string {
-    let html = '<ul>';
-    items.forEach((item) => {
-      html += `<li>${item}</li>`;
-    });
-    html += '</ul>';
-    return html;
+    if (items != null && items.length > 0) {
+      let html = '<ul>';
+      items.forEach((item) => {
+        html += `<li>${item}</li>`;
+      });
+      html += '</ul>';
+      return html;
+    }
+    return null;
   }
 
   toggleDescriptionForEducation() {
@@ -71,7 +78,7 @@ export class PersonalInfoComponent implements OnInit {
 
   downloadCV() {
     const fileName = 'Victor-Iacob-CV.pdf'; // Change this to your document name
-    const filePath = `assets/documents/Victor Iacob - CV.pdf`;
+    const filePath = `assets/documents/Victor_Iacob_CV_2026.pdf`;
     const link = document.createElement('a');
     link.setAttribute('target', '_blank');
     link.setAttribute('href', filePath);
@@ -82,12 +89,12 @@ export class PersonalInfoComponent implements OnInit {
     this.openInfoDialog('My CV is being downloaded!', 'OK');
   }
 
-  openInfoDialog(message: string, button): void {
-    this.dialog.open(InfoPopupComponent, {
+  openInfoDialog(message: string, button: string): void {
+    this.#dialog.open(InfoPopupComponent, {
       width: '300px',
       data: {
         message: message,
-        button: button,
+        buttonText: button,
       },
     });
   }

@@ -1,5 +1,10 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
+
+export interface DialogData {
+  message: string,
+  buttonText: string
+}
 
 @Component({
   selector: 'app-info-popup',
@@ -7,15 +12,11 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
   styleUrls: ['./info-popup.component.scss'],
   standalone: true,
 })
-export class InfoPopupComponent implements OnInit {
-  constructor(
-    public dialogRef: MatDialogRef<InfoPopupComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: {message: string; button: string}
-  ) {}
-
-  ngOnInit() {}
+export class InfoPopupComponent {
+  readonly #dialogRef = inject(MatDialogRef<InfoPopupComponent>);
+  readonly data = inject<DialogData>(MAT_DIALOG_DATA);
 
   closeDialog() {
-    this.dialogRef.close();
+    this.#dialogRef.close();
   }
 }

@@ -4,11 +4,11 @@
   </div>
 
   <div class="window-content">
-    @for (hobbiesObject of data; track $index) {
+    @for (hobbiesObject of hobbiesData(); track $index) {
       <div class="folder-container">
         <app-hobbies-folder
           [folderName]="hobbiesObject.title"
-          [imgList]="hobbiesObject.img_list"
+          [imgList]="hobbiesObject.imgList"
           [description]="hobbiesObject.description"
         ></app-hobbies-folder>
       </div>
