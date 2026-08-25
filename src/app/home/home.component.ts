@@ -1,6 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, computed, inject} from '@angular/core';
 import {DataControllerService} from '../services/data-controller.service';
 import {WindowToolbarComponent} from '../sub-components/window-toolbar/window-toolbar.component';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-home',
@@ -9,28 +10,20 @@ import {WindowToolbarComponent} from '../sub-components/window-toolbar/window-to
   standalone: true,
   imports: [WindowToolbarComponent],
 })
-export class HomeComponent implements OnInit {
-  data: any;
-  title: string = '';
-  paragraphs: string[] = [];
+export class HomeComponent {
+  readonly #dataControllerService = inject(DataControllerService);
 
-  constructor(private dataController: DataControllerService) {}
+  homePageData = toSignal(this.#dataControllerService.getHomePageData());
 
-  ngOnInit() {
-    this.fetchData();
-  }
-
-  fetchData() {
-    this.dataController.getHomePageData().subscribe((res) => {
-      this.title = res.title;
-      this.paragraphs = res.paragraphs;
-    });
-  }
+  firstName = computed(() => this.homePageData()?.firstName);
+  lastName = computed(() => this.homePageData()?.lastName);
+  title = computed(() => this.homePageData()?.title)
+  paragraphs = computed(() => this.homePageData()?.paragraphs)
 
   logoClicked(logo: string) {
     switch (logo) {
       case 'linkedin':
-        window.open('https://www.linkedin.com/in/victor-stefan-iacob-943bb1182/');
+        window.open('https://www.linkedin.com/in/victor-ștefan-iacob-943bb1182');
         break;
       case 'instagram':
         window.open('https://www.instagram.com/victor_iacob/');

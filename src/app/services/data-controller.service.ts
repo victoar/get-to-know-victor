@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {map, Observable} from 'rxjs';
 import {PersonalInformation, PersonalInformationResponse} from '../shared/interfaces/personal-information';
 import {HobbiesResponse, Hobby} from '../shared/interfaces/hobbies';
+import { HomeInformation } from '../shared/interfaces/home-information';
 
 @Injectable({
   providedIn: 'root',
@@ -12,9 +13,8 @@ export class DataControllerService {
 
   GENERAL_PATH: string = 'assets/data/';
 
-  getHomePageData(): Observable<any> {
-    const endpoint = '/home'; // Replace with your endpoint URL
-    return this.#http.get<any>(this.GENERAL_PATH + endpoint);
+  getHomePageData(): Observable<HomeInformation> {
+    return this.#http.get<HomeInformation>(this.GENERAL_PATH + 'home.json');
   }
 
   getEducationData(): Observable<PersonalInformation[]> {
