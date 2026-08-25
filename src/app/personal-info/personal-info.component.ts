@@ -77,15 +77,15 @@ export class PersonalInfoComponent {
   }
 
   downloadCV() {
-    // const fileName = 'Victor-Iacob-CV.pdf'; // Change this to your document name
-    // const filePath = `assets/documents/Victor Iacob - CV.pdf`;
-    // const link = document.createElement('a');
-    // link.setAttribute('target', '_blank');
-    // link.setAttribute('href', filePath);
-    // link.setAttribute('download', fileName);
-    // document.body.appendChild(link);
-    // link.click();
-    // document.body.removeChild(link);
+    const fileName = 'Victor-Iacob-CV.pdf'; // Change this to your document name
+    const filePath = `assets/documents/Victor_Iacob_CV_2026.pdf`;
+    const link = document.createElement('a');
+    link.setAttribute('target', '_blank');
+    link.setAttribute('href', filePath);
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     this.openInfoDialog('My CV is being downloaded!', 'OK');
   }
 
